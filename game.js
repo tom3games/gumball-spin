@@ -373,7 +373,7 @@
 
   // ---------- 描画 ----------
   let VW = 0, VH = 0, DPR = 1
-  function viewScale() { return Math.min(VW || 390, (VH || 844) * 0.72) / (7.2 * T) }
+  function viewScale() { return Math.min(VW || 390, (VH || 844) * 0.72) / (8.4 * T) }   // 2026-11-25 本人「カメラを少しだけ離して」7.2→8.4マス
   function resize() {
     DPR = Math.min(2, window.devicePixelRatio || 1)
     VW = cv.clientWidth || innerWidth; VH = cv.clientHeight || innerHeight
