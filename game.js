@@ -45,7 +45,7 @@
     document.documentElement.lang = lang
     $('tT1').textContent = t.title1; $('tT2').textContent = t.title2; $('tSub').textContent = t.sub
     $('tCoin').textContent = t.coin; $('bHow').textContent = t.how; $('bLang').textContent = t.lang
-    $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').textContent = t.post
+    $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').setAttribute('aria-label', t.post)
     $('howT').textContent = t.howTitle; $('bHowClose').textContent = t.close; $('loadTxt').textContent = t.loading
     const rows = t.howBody.slice(); if (!touchDev) rows[0] = t.howPC
     $('howList').innerHTML = rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')
