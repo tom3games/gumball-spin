@@ -45,7 +45,7 @@
     document.documentElement.lang = lang
     $('tT1').textContent = t.title1; $('tT2').textContent = t.title2; $('tSub').textContent = t.sub
     $('tCoin').textContent = t.coin; $('bHow').textContent = t.how; $('bLang').textContent = t.lang
-    $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').textContent = t.post; $('bSave').textContent = t.save
+    $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').textContent = t.post
     $('howT').textContent = t.howTitle; $('bHowClose').textContent = t.close; $('loadTxt').textContent = t.loading
     const rows = t.howBody.slice(); if (!touchDev) rows[0] = t.howPC
     $('howList').innerHTML = rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')
@@ -366,10 +366,6 @@
     return c
   }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath() }
-  function save() {
-    const c = resultImage()
-    c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gumball-spin.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1000) }, 'image/png')
-  }
 
   // ---------- 描画 ----------
   let VW = 0, VH = 0, DPR = 1
@@ -647,7 +643,6 @@
   $('bRetry').addEventListener('click', retry)
   $('bAgain').addEventListener('click', () => { start() })
   $('bPost').addEventListener('click', post)
-  $('bSave').addEventListener('click', save)
   document.addEventListener('pointerdown', () => Snd.init(), { once: false, passive: true })
 
   // ---------- 起動 ----------
