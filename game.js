@@ -44,7 +44,7 @@
     const t = L()
     document.documentElement.lang = lang
     $('tT1').textContent = t.title1; $('tT2').textContent = t.title2; $('tSub').textContent = t.sub
-    $('tCoin').textContent = t.coin; $('bHow').textContent = t.how; $('bLang').textContent = t.lang
+    $('tCoin').textContent = t.coin; $('bHow').setAttribute('aria-label', t.how); $('bLang').textContent = t.lang
     $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').setAttribute('aria-label', t.post)
     $('howT').textContent = t.howTitle; $('bHowClose').textContent = t.close; $('loadTxt').textContent = t.loading
     const rows = t.howBody.slice(); if (!touchDev) rows[0] = t.howPC

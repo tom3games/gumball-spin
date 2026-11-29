@@ -133,6 +133,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .agRow .xSq{flex:none;box-sizing:border-box;width:56px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:16px;background:#000;color:#fff;box-shadow:0 5px 0 #3a3f47;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .agRow .xSq svg{width:44%;height:44%;fill:currentColor;stroke:none}
 #rBtns .agRow{width:auto}
+.stRow{box-sizing:border-box;display:flex;gap:10px;align-items:stretch;justify-content:center;width:100%;flex:none}
+.stRow>:first-child{flex:1 1 auto;min-width:0;width:auto!important}
+.stRow .qSq{flex:none;box-sizing:border-box;width:52px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:none}
+.stRow .qSq svg{width:50%;height:50%}
 </style>
 </head>
 <body class="cab">
@@ -157,10 +161,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div id="tDome"><canvas id="tDomeCv" width="400" height="400"></canvas></div>
     <div id="bStartRow">
       <div id="coinSlot"><div class="row"><i></i><span id="tCoin">100円を入れる</span></div></div>
-      <button id="bStart" aria-label="start">START</button>
+      <div class="stRow"><button id="bStart" aria-label="start">START</button><button id="bHow" class="qSq" type="button" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.4M12 17.8h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="tLinks">
-      <button id="bHow">遊び方</button>
       <button id="bLang">English</button>
       <button id="bMute" aria-label="sound"></button>
     </div>
@@ -227,8 +230,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <script src="tm.js?v=1" data-game="gumball-spin"></script>
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 <script src="support.js?v=2" data-ja="ガム" data-en="a pack of gum"></script>
 <script>(function(){var g=document.querySelector('.agRow');if(!g)return;var a=g.firstElementChild,x=g.lastElementChild;function f(){var h=a.offsetHeight;if(h>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
+<script>(function(){var a=document.getElementById('bStart'),x=document.getElementById('bHow');if(!a||!x)return;function f(){var h=Math.max(a.offsetHeight,44);if(a.offsetHeight>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
 </body>
 </html>
