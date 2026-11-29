@@ -24,9 +24,9 @@
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--dot:"DotGothic16","Osaka-mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bodyD)}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:var(--cream);overflow:hidden;height:100svh;background:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:var(--cream);overflow:hidden;height:100%;background:transparent}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:2}
+.view{position:fixed;inset:0;height:100%;overflow:hidden;z-index:2}
 /* 筐体の地: 赤い鋳物の塗装 */
 .cab{background:radial-gradient(120% 70% at 30% 0%,var(--bodyL) 0%,var(--body) 38%,var(--bodyD) 100%)}
 .wrap{position:relative;height:100%;max-width:480px;margin:0 auto}
@@ -139,6 +139,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .stRow .qSq svg{width:50%;height:50%}
 /* 背の低い画面: スタート画面の広告の上下の余白を詰める（広告の枠 #tmStartAd は横丁が足す） */
 @media (max-height:720px){#tmStartAd{margin-top:26px!important;margin-bottom:12px!important}}
+html{height:100%}
 </style>
 </head>
 <body class="cab">
