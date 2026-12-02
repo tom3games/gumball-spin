@@ -1,7 +1,7 @@
 // ぐるぐるガムボール: 文言と面のデータ
 // 面の記号: # 壁  . 空き  S 始まり  G 取り出し口  ^ 画鋲（当たると割れる）  w 床のガム（くっついて太る）  c ガム玉（点が入って太る）  m ミント（元の大きさに戻る）
 window.GB_STAGES = [
-  { name: { ja: 'はじめの一玉', en: 'First Ball' }, par: 30, map: [
+  { name: { ja: 'はじめの一玉', en: 'First Ball', ko: '첫 번째 한 알' }, par: 30, map: [
     '################',
     '#S.............#',
     '#..............#',
@@ -12,7 +12,7 @@ window.GB_STAGES = [
     '#..............#',
     '#.......c....G.#',
     '################'] },
-  { name: { ja: '画鋲の部屋', en: 'Pushpin Room' }, par: 40, map: [
+  { name: { ja: '画鋲の部屋', en: 'Pushpin Room', ko: '압정의 방' }, par: 40, map: [
     '################',
     '#S......#......#',
     '#.......#......#',
@@ -25,7 +25,7 @@ window.GB_STAGES = [
     '#.......c......#',
     '#^^..........G.#',
     '################'] },
-  { name: { ja: '食べすぎ注意', en: 'Do Not Overeat' }, par: 35, map: [
+  { name: { ja: '食べすぎ注意', en: 'Do Not Overeat', ko: '과식 주의' }, par: 35, map: [
     '################',
     '#S.....c.......#',
     '#..............#',
@@ -40,7 +40,7 @@ window.GB_STAGES = [
     '#..............#',
     '#............G.#',
     '################'] },
-  { name: { ja: '踏まれたガム', en: 'Stepped-On Gum' }, par: 30, map: [
+  { name: { ja: '踏まれたガム', en: 'Stepped-On Gum', ko: '밟힌 껌' }, par: 30, map: [
     '################',
     '#S.............#',
     '#..............#',
@@ -56,7 +56,7 @@ window.GB_STAGES = [
     '#..............#',
     '#..........c..G#',
     '################'] },
-  { name: { ja: '逆さまの出口', en: 'Upside-Down Exit' }, par: 30, map: [
+  { name: { ja: '逆さまの出口', en: 'Upside-Down Exit', ko: '거꾸로 된 출구' }, par: 30, map: [
     '################',
     '#S.....#.......#',
     '#......#...c...#',
@@ -71,7 +71,7 @@ window.GB_STAGES = [
     '#..#..#..^^....#',
     '#..............#',
     '################'] },
-  { name: { ja: '細道と画鋲', en: 'Narrow and Pointy' }, par: 40, map: [
+  { name: { ja: '細道と画鋲', en: 'Narrow and Pointy', ko: '좁은 길과 압정' }, par: 40, map: [
     '################',
     '#S......#......#',
     '#.......#..c^^.#',
@@ -88,7 +88,7 @@ window.GB_STAGES = [
     '#..........c..G#',
     '#..............#',
     '################'] },
-  { name: { ja: 'ガムだらけ', en: 'Gum Everywhere' }, par: 35, map: [
+  { name: { ja: 'ガムだらけ', en: 'Gum Everywhere', ko: '온통 껌' }, par: 35, map: [
     '#################',
     '#S.......#......#',
     '#........#..c...#',
@@ -104,7 +104,7 @@ window.GB_STAGES = [
     '#...............#',
     '#...ww......c..G#',
     '#################'] },
-  { name: { ja: '最後の百円', en: 'The Last Coin' }, par: 35, map: [
+  { name: { ja: '最後の百円', en: 'The Last Coin', ko: '마지막 백 엔' }, par: 35, map: [
     '##################',
     '#S.......#.......#',
     '#........#...c...#',
@@ -181,5 +181,33 @@ window.GB_TXT = {
     postText: (t, r, st) => `I won ${t} tickets in Gumball Spin (reached stage ${st}). Title: ${r}`,
     stageOf: (i, n) => `${i}/${n}`,
     credits: 'Sounds: Vinrax / StarNinjas / Bobjt / wubitog / rubberduck / Kenney / bart (all CC0)',
+  },
+  ko: {
+    title1: '빙글빙글', title2: '껌볼',
+    sub: '판을 돌려서 껌을 배출구로',
+    coin: '100엔 넣기', how: '게임 방법',
+    best: '최고', loading: '껌을 채우는 중',
+    howTitle: '게임 방법',
+    howBody: [
+      ['돌리기', '화면을 좌우로 스와이프하면 판이 돈다. 껌은 항상 아래로 굴러간다'],
+      ['압정', '닿으면 껌이 터진다. 공은 3개까지'],
+      ['살찌기', '껌볼이나 바닥의 껌이 달라붙으면 살이 찐다. 살이 찌면 좁은 길을 못 지나간다. 민트로 원래대로 돌아온다'],
+      ['점수', '빠를수록, 먹은 껌볼이 많을수록 티켓이 늘어난다'],
+    ],
+    howPC: ['돌리기', '좌우 키나 드래그로 판이 돈다. 껌은 항상 아래로 굴러간다'],
+    close: '닫기',
+    tutSwipe: '좌우로 스와이프해서 돌리기', tutPC: '좌우 키나 드래그로 돌리기',
+    tutSpike: '압정에 닿으면 터진다', tutFat: '먹으면 살찐다',
+    tutGum: '바닥의 껌도 달라붙는다', tooFat: '너무 뚱뚱해. 민트로 돌아가자',
+    mintHint: '민트로 돌아간다', ateMint: '상쾌해',
+    pop: '퐁', clear: '철컥', retry: '다시 하기',
+    stage: 'STAGE', score: 'SCORE', ball: 'BALL',
+    resAll: '전 스테이지 클리어', resOver: '공 소진',
+    tickets: '장', ticketLabel: '티켓',
+    again: '한 번 더', post: 'X에 올리기', save: '이미지 저장',
+    ranks: [[0, '껌을 삼킨 사람'], [150, '문방구 단골'], [400, '오락실의 주인'], [700, '껌볼 장인'], [950, '전설의 회전술사']],
+    postText: (t, r, st) => `빙글빙글 껌볼에서 티켓 ${t}장(${st}스테이지까지). 칭호 “${r}”`,
+    stageOf: (i, n) => `${i}/${n}`,
+    credits: '소리: Vinrax / StarNinjas / Bobjt / wubitog / rubberduck / Kenney / bart (모두 CC0)',
   },
 }

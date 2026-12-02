@@ -13,8 +13,9 @@
   const STAGES = window.GB_STAGES, TXT = window.GB_TXT
   const store = { get(k, d) { try { const v = localStorage.getItem('gb_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('gb_' + k, JSON.stringify(v)) } catch (e) {} } }
   const qs = new URLSearchParams(location.search)
-  let lang = qs.get('lang') || store.get('lang', null) || ((navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en')
-  if (lang !== 'ja' && lang !== 'en') lang = 'ja'
+  const nl = (navigator.language || 'ja').slice(0, 2)
+  let lang = qs.get('lang') || store.get('lang', null) || (nl === 'ja' ? 'ja' : nl === 'ko' ? 'ko' : 'en')
+  if (lang !== 'ja' && lang !== 'en' && lang !== 'ko') lang = 'ja'
   const L = () => TXT[lang]
   const touchDev = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window
 
@@ -44,13 +45,13 @@
     const t = L()
     document.documentElement.lang = lang
     $('tT1').textContent = t.title1; $('tT2').textContent = t.title2; $('tSub').textContent = t.sub
-    $('tCoin').textContent = t.coin; $('bHow').setAttribute('aria-label', t.how); $('bLang').textContent = t.lang
+    $('tCoin').textContent = t.coin; $('bHow').setAttribute('aria-label', t.how); lm.refresh()
     $('bRetry').textContent = t.retry; $('bAgain').textContent = t.again; $('bPost').setAttribute('aria-label', t.post)
     $('howT').textContent = t.howTitle; $('bHowClose').textContent = t.close; $('loadTxt').textContent = t.loading
     const rows = t.howBody.slice(); if (!touchDev) rows[0] = t.howPC
     $('howList').innerHTML = rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')
     $('howCred').textContent = t.credits
-    const b = store.get('best', 0); $('tBest').textContent = b ? `${t.best} ${b}${lang === 'ja' ? '枚' : ''}` : ''
+    const b = store.get('best', 0); $('tBest').textContent = b ? `${t.best} ${b}${({ ja: '枚', ko: '장' })[lang] || ''}` : ''
     if (S.view === 'vPlay') hudName()
   }
 
@@ -349,20 +350,20 @@
     const bg = g.createRadialGradient(300, 0, 50, 540, 400, 1100); bg.addColorStop(0, '#cf4a3c'); bg.addColorStop(.4, '#a8261f'); bg.addColorStop(1, '#6e1612')
     g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080)
     g.fillStyle = '#17110d'; rr(g, 70, 70, 940, 190, 24); g.fill()
-    g.fillStyle = '#fff6e4'; g.font = '900 92px "Zen Kaku Gothic New",sans-serif'; g.textBaseline = 'middle'
-    g.fillText(lang === 'ja' ? 'ぐるぐるガムボール' : 'GUMBALL SPIN', 110, 165)
+    g.fillStyle = '#fff6e4'; g.font = '900 92px "Zen Kaku Gothic New","Gothic A1",sans-serif'; g.textBaseline = 'middle'
+    g.fillText(({ ja: 'ぐるぐるガムボール', ko: '빙글빙글 껌볼' })[lang] || 'GUMBALL SPIN', 110, 165)
     // チケット
     g.save(); g.translate(540, 600); g.rotate(-0.04)
     g.fillStyle = '#f6a6b4'; rr(g, -330, -200, 660, 400, 14); g.fill()
     g.strokeStyle = 'rgba(120,30,50,.4)'; g.setLineDash([14, 10]); g.lineWidth = 5; rr(g, -305, -175, 610, 350, 8); g.stroke(); g.setLineDash([])
     g.fillStyle = '#7a1f35'; g.textAlign = 'center'
-    g.font = '40px "DotGothic16",monospace'; g.fillText(t.ticketLabel, 0, -110)
-    g.font = '900 170px "Zen Kaku Gothic New",sans-serif'; g.fillText(String(r.tk), 0, 10)
-    g.font = '900 52px "Zen Kaku Gothic New",sans-serif'; g.fillText(r.rank, 0, 125)
+    g.font = '40px "DotGothic16","Gothic A1",monospace'; g.fillText(t.ticketLabel, 0, -110)
+    g.font = '900 170px "Zen Kaku Gothic New","Gothic A1",sans-serif'; g.fillText(String(r.tk), 0, 10)
+    g.font = '900 52px "Zen Kaku Gothic New","Gothic A1",sans-serif'; g.fillText(r.rank, 0, 125)
     g.restore()
-    g.textAlign = 'left'; g.fillStyle = '#ffb43a'; g.font = '44px "DotGothic16",monospace'
+    g.textAlign = 'left'; g.fillStyle = '#ffb43a'; g.font = '44px "DotGothic16","Gothic A1",monospace'
     g.fillText(`${r.all ? t.resAll : t.resOver}  ${t.stage} ${r.stage}/${STAGES.length}`, 90, 960)
-    g.fillStyle = '#f0d6c0'; g.font = '700 30px "Zen Kaku Gothic New",sans-serif'; g.fillText('tom3games.com', 90, 1015)
+    g.fillStyle = '#f0d6c0'; g.font = '700 30px "Zen Kaku Gothic New","Gothic A1",sans-serif'; g.fillText('tom3games.com', 90, 1015)
     return c
   }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath() }
@@ -411,12 +412,12 @@
     // 割れたガム
     if (S.mode === 'pop' && S.splat) drawSplat(S.splat, S.mt)
     // 浮かぶ点
-    ctx.font = '900 16px "Zen Kaku Gothic New",sans-serif'; ctx.textAlign = 'center'
+    ctx.font = '900 16px "Zen Kaku Gothic New","Gothic A1",sans-serif'; ctx.textAlign = 'center'
     ctx.restore()
     for (let i = floats.length - 1; i >= 0; i--) {
       const f = floats[i]; f.t += 1 / 60; if (f.t > 1) { floats.splice(i, 1); continue }
       const p = toScreen(f.x, f.y)
-      ctx.globalAlpha = 1 - f.t; ctx.font = '900 20px "Zen Kaku Gothic New",sans-serif'; ctx.textAlign = 'center'
+      ctx.globalAlpha = 1 - f.t; ctx.font = '900 20px "Zen Kaku Gothic New","Gothic A1",sans-serif'; ctx.textAlign = 'center'
       ctx.lineWidth = 5; ctx.strokeStyle = '#2a1a14'; ctx.strokeText(f.s, p.x, p.y - 30 - f.t * 40); ctx.fillStyle = '#ffb43a'; ctx.fillText(f.s, p.x, p.y - 30 - f.t * 40)
       ctx.globalAlpha = 1
     }
@@ -638,7 +639,7 @@
   $('bHow').addEventListener('click', () => { Snd.init(); $('vHow').hidden = false })
   $('bHowClose').addEventListener('click', () => { $('vHow').hidden = true })
   $('vHow').addEventListener('click', e => { if (e.target.id === 'vHow') $('vHow').hidden = true })
-  $('bLang').addEventListener('click', () => { lang = lang === 'ja' ? 'en' : 'ja'; store.set('lang', lang); applyLang() })
+  const lm = LangMenu($('bLang'), { langs: ['ja', 'en', 'ko'], get: () => lang, set: l => { lang = l; store.set('lang', lang); applyLang() } })
   $('bMute').addEventListener('click', toggleMute); $('bMute2').addEventListener('click', toggleMute)
   $('bRetry').addEventListener('click', retry)
   $('bAgain').addEventListener('click', () => { start() })

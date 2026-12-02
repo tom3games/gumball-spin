@@ -188,8 +188,7 @@ await t('結果: チケット数・称号・Xの文・画像が作れる', async
   await p.waitForTimeout(2500)
   const r = await p.evaluate(() => ({ num: document.getElementById('rNum').textContent, rank: document.getElementById('rRank').textContent, sup: !!document.getElementById('tmSupport') }))
   expect(r.num.startsWith('812') && r.rank && r.sup, JSON.stringify(r))
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#bSave')])
-  expect(dl.suggestedFilename() === 'gumball-spin.png', dl.suggestedFilename())
+  // 11-30 に保存ボタン(#bSave)は外れたので、画像の保存は検査しない
   const [pop] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }), p.click('#bPost')])
   const u = pop.url(); expect(/x\.com\/intent\/post/.test(u) && /tom3games\.com%2Fplay%2Fgumball-spin/.test(u), u)
   await p.context().close(); return r
@@ -197,7 +196,7 @@ await t('結果: チケット数・称号・Xの文・画像が作れる', async
 // 英語
 await t('英語に切り替わる', async () => {
   const p = await open(br)
-  await p.click('#bLang'); const r = await p.evaluate(() => [document.getElementById('tT2').textContent, document.getElementById('bHow').textContent])
+  await p.click('#bLang'); await p.click('#langMenu [data-l=en]'); const r = await p.evaluate(() => [document.getElementById('tT2').textContent, document.getElementById('bHow').getAttribute('aria-label')])
   expect(r[0] === 'SPIN' && r[1] === 'How to play', JSON.stringify(r))
   await p.screenshot({ path: 'shots/title-en.png' }); await p.context().close()
 })

@@ -17,11 +17,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7d1d18">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&family=Gothic+A1:wght@700;900&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 :root{--body:#a8261f;--bodyD:#6e1612;--bodyL:#cf4a3c;--chrome:#d9d9d4;--chromeD:#8d8f8c;--led:#ffb43a;--ledD:#3a2208;--panel:#17110d;--cream:#f1e6cf;--ink:#2a1a14;--blue:#2d9ee0;
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--dot:"DotGothic16","Osaka-mono",monospace}
+:root:lang(ko){--sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--dot:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:lang(ko) body{word-break:keep-all}
+:lang(ko) .tkt,:lang(ko) #loading p,:lang(ko) #bAgain,:lang(ko) #rStamp,:lang(ko) button{letter-spacing:0}
+#bStartRow .stRow{width:auto;flex:none}#bStartRow .stRow>:first-child{flex:none;width:96px!important}#tCoin{white-space:nowrap}
 *{box-sizing:border-box;margin:0;padding:0}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bodyD)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:var(--cream);overflow:hidden;height:100%;background:transparent}
@@ -167,7 +171,7 @@ html{height:100%}
       <div class="stRow"><button id="bStart" aria-label="start">START</button><button id="bHow" class="qSq" type="button" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.4M12 17.8h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="tLinks">
-      <button id="bLang">English</button>
+      <button id="bLang">JA</button>
       <button id="bMute" aria-label="sound"></button>
     </div>
   </div>
@@ -232,9 +236,10 @@ html{height:100%}
 </script>
 <script src="tm.js?v=1" data-game="gumball-spin"></script>
 <script src="sfx.js?v=1"></script>
-<script src="data.js?v=1"></script>
-<script src="game.js?v=5"></script>
-<script src="support.js?v=2" data-ja="ガム" data-en="a pack of gum"></script>
+<script src="data.js?v=2"></script>
+<script src="lmenu.js?v=1b"></script>
+<script src="game.js?v=6"></script>
+<script src="support.js?v=3" data-ja="ガム" data-en="a pack of gum" data-ko="껌 한 통"></script>
 <script>(function(){var g=document.querySelector('.agRow');if(!g)return;var a=g.firstElementChild,x=g.lastElementChild;function f(){var h=a.offsetHeight;if(h>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
 <script>(function(){var a=document.getElementById('bStart'),x=document.getElementById('bHow');if(!a||!x)return;function f(){var h=Math.min(Math.max(a.offsetHeight,44),60);if(a.offsetHeight>8){x.style.width=h+'px';x.style.height=h+'px'}}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
 </body>
